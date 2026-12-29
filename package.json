@@ -1,0 +1,133 @@
+{
+  "name": "@tendra/pay",
+  "version": "0.2.4",
+  "description": "Tendra SDK: the x402 payment facilitator client and Agent Wallets (pay HTTP 402s, verify receipts, MCP server for AI agents), plus wallet, routing and on-chain verification helpers for EVM chains and Solana.",
+  "license": "MIT",
+  "author": "Gully Labs",
+  "bugs": {
+    "url": "https://github.com/tendrahq/tendra-sdk/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./wallet": {
+      "import": {
+        "types": "./dist/wallet.d.ts",
+        "default": "./dist/wallet.js"
+      },
+      "require": {
+        "types": "./dist/wallet.d.cts",
+        "default": "./dist/wallet.cjs"
+      }
+    },
+    "./solana": {
+      "import": {
+        "types": "./dist/solana.d.ts",
+        "default": "./dist/solana.js"
+      },
+      "require": {
+        "types": "./dist/solana.d.cts",
+        "default": "./dist/solana.cjs"
+      }
+    },
+    "./mcp-server": {
+      "import": {
+        "types": "./dist/mcp-server.d.ts",
+        "default": "./dist/mcp-server.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "wallet": [
+        "./dist/wallet.d.ts"
+      ],
+      "solana": [
+        "./dist/solana.d.ts"
+      ]
+    }
+  },
+  "bin": {
+    "tendra-agent-mcp": "dist/mcp-server.js",
+    "gullypay-agent-mcp": "dist/mcp-server.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "tendra",
+    "x402",
+    "http 402",
+    "micropayments",
+    "agent wallet",
+    "mcp",
+    "usdc",
+    "checkout",
+    "payments",
+    "solana",
+    "viem",
+    "evm"
+  ],
+  "homepage": "https://docs.tendrahq.xyz",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsup",
+    "check:dts": "node scripts/check-dts.mjs",
+    "typecheck": "npm run build && tsc --noEmit",
+    "pretest": "npm run build",
+    "test": "vitest run",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "@solana/spl-token": ">=0.4.9",
+    "@solana/web3.js": ">=1.98.0 <2",
+    "viem": ">=2.21.0 <3"
+  },
+  "peerDependenciesMeta": {
+    "@solana/spl-token": {
+      "optional": true
+    },
+    "@solana/web3.js": {
+      "optional": true
+    },
+    "viem": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@solana/spl-token": "0.4.9",
+    "@solana/web3.js": "1.98.4",
+    "@types/node": "22.19.5",
+    "tsup": "8.5.1",
+    "typescript": "5.9.3",
+    "viem": "2.57.11",
+    "vitest": "4.0.8"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tendrahq/tendra-sdk.git"
+  }
+}
